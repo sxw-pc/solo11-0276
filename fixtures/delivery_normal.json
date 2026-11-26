@@ -1,0 +1,58 @@
+[
+  {
+    "event_id": "n1",
+    "op": "node",
+    "id": "n1",
+    "uid": "u1",
+    "domain": "A",
+    "required": true,
+    "status": "online"
+  },
+  {
+    "event_id": "n2",
+    "op": "node",
+    "id": "n2",
+    "uid": "u2",
+    "domain": "A",
+    "required": true,
+    "status": "online"
+  },
+  {
+    "event_id": "d1",
+    "op": "deliver",
+    "id": "d1",
+    "policy": "p1",
+    "node": "n1",
+    "generation": 1
+  },
+  {
+    "event_id": "d2",
+    "op": "deliver",
+    "id": "d2",
+    "policy": "p1",
+    "node": "n2",
+    "generation": 1
+  },
+  {
+    "event_id": "a1",
+    "op": "ack",
+    "id": "a1",
+    "delivery": "d1",
+    "node_uid": "u1",
+    "generation": 1,
+    "digest": "dg1",
+    "at": 20,
+    "result": "installed"
+  },
+  {
+    "event_id": "a2",
+    "op": "ack",
+    "id": "a2",
+    "delivery": "d2",
+    "node_uid": "u2",
+    "generation": 1,
+    "digest": "dg1",
+    "at": 21,
+    "result": "installed"
+  }
+]

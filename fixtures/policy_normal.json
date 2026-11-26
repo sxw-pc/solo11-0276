@@ -1,0 +1,38 @@
+[
+  {
+    "event_id": "p1",
+    "op": "draft",
+    "id": "p1",
+    "name": "deny-unsafe",
+    "generation": 1,
+    "digest": "dg1",
+    "domains": [
+      "A"
+    ]
+  },
+  {
+    "event_id": "pa1",
+    "op": "approve",
+    "id": "pa1",
+    "policy": "p1",
+    "actor": "alice",
+    "role": "security",
+    "generation": 1,
+    "at": 10
+  },
+  {
+    "event_id": "pa2",
+    "op": "approve",
+    "id": "pa2",
+    "policy": "p1",
+    "actor": "bob",
+    "role": "operator",
+    "generation": 1,
+    "at": 11
+  },
+  {
+    "event_id": "pub1",
+    "op": "publish",
+    "policy": "p1"
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "event_id": "dc1",
+    "op": "assess",
+    "id": "dc1",
+    "receipt": "er1",
+    "policy": "p1",
+    "domain": "A",
+    "at": 22
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "event_id": "ex1",
+    "op": "exception",
+    "id": "ex1",
+    "policy": "p1",
+    "domain": "A",
+    "actor": "admin",
+    "starts": 25,
+    "expires": 35
+  },
+  {
+    "event_id": "dc2",
+    "op": "assess",
+    "id": "dc2",
+    "receipt": "er2",
+    "policy": "p1",
+    "domain": "A",
+    "at": 26
+  },
+  {
+    "event_id": "dc3",
+    "op": "assess",
+    "id": "dc3",
+    "receipt": "er3",
+    "policy": "p1",
+    "domain": "A",
+    "at": 36
+  }
+]

@@ -1,0 +1,204 @@
+[
+  {
+    "command": "policy",
+    "input": {
+      "event_id": "p1",
+      "op": "draft",
+      "id": "p1",
+      "name": "deny-unsafe",
+      "generation": 1,
+      "digest": "dg1",
+      "domains": [
+        "A"
+      ]
+    }
+  },
+  {
+    "command": "policy",
+    "input": {
+      "event_id": "pa1",
+      "op": "approve",
+      "id": "pa1",
+      "policy": "p1",
+      "actor": "alice",
+      "role": "security",
+      "generation": 1,
+      "at": 10
+    }
+  },
+  {
+    "command": "policy",
+    "input": {
+      "event_id": "pa2",
+      "op": "approve",
+      "id": "pa2",
+      "policy": "p1",
+      "actor": "bob",
+      "role": "operator",
+      "generation": 1,
+      "at": 11
+    }
+  },
+  {
+    "command": "policy",
+    "input": {
+      "event_id": "pub1",
+      "op": "publish",
+      "policy": "p1"
+    }
+  },
+  {
+    "command": "delivery",
+    "input": {
+      "event_id": "n1",
+      "op": "node",
+      "id": "n1",
+      "uid": "u1",
+      "domain": "A",
+      "required": true,
+      "status": "online"
+    }
+  },
+  {
+    "command": "delivery",
+    "input": {
+      "event_id": "n2",
+      "op": "node",
+      "id": "n2",
+      "uid": "u2",
+      "domain": "A",
+      "required": true,
+      "status": "online"
+    }
+  },
+  {
+    "command": "delivery",
+    "input": {
+      "event_id": "d1",
+      "op": "deliver",
+      "id": "d1",
+      "policy": "p1",
+      "node": "n1",
+      "generation": 1
+    }
+  },
+  {
+    "command": "delivery",
+    "input": {
+      "event_id": "d2",
+      "op": "deliver",
+      "id": "d2",
+      "policy": "p1",
+      "node": "n2",
+      "generation": 1
+    }
+  },
+  {
+    "command": "delivery",
+    "input": {
+      "event_id": "a1",
+      "op": "ack",
+      "id": "a1",
+      "delivery": "d1",
+      "node_uid": "u1",
+      "generation": 1,
+      "digest": "dg1",
+      "at": 20,
+      "result": "installed"
+    }
+  },
+  {
+    "command": "delivery",
+    "input": {
+      "event_id": "a2",
+      "op": "ack",
+      "id": "a2",
+      "delivery": "d2",
+      "node_uid": "u2",
+      "generation": 1,
+      "digest": "dg1",
+      "at": 21,
+      "result": "installed"
+    }
+  },
+  {
+    "command": "effective",
+    "input": {
+      "event_id": "dc1",
+      "op": "assess",
+      "id": "dc1",
+      "receipt": "er1",
+      "policy": "p1",
+      "domain": "A",
+      "at": 22
+    }
+  },
+  {
+    "command": "delivery",
+    "input": {
+      "event_id": "n2-new",
+      "op": "node",
+      "id": "n2",
+      "uid": "u3",
+      "domain": "A",
+      "required": true,
+      "status": "offline"
+    }
+  },
+  {
+    "command": "delivery",
+    "input": {
+      "event_id": "d3",
+      "op": "deliver",
+      "id": "d3",
+      "policy": "p1",
+      "node": "n2",
+      "generation": 1
+    }
+  },
+  {
+    "command": "effective",
+    "input": {
+      "event_id": "ex1",
+      "op": "exception",
+      "id": "ex1",
+      "policy": "p1",
+      "domain": "A",
+      "actor": "admin",
+      "starts": 25,
+      "expires": 35
+    }
+  },
+  {
+    "command": "effective",
+    "input": {
+      "event_id": "dc2",
+      "op": "assess",
+      "id": "dc2",
+      "receipt": "er2",
+      "policy": "p1",
+      "domain": "A",
+      "at": 26
+    }
+  },
+  {
+    "command": "effective",
+    "input": {
+      "event_id": "dc3",
+      "op": "assess",
+      "id": "dc3",
+      "receipt": "er3",
+      "policy": "p1",
+      "domain": "A",
+      "at": 36
+    }
+  },
+  {
+    "command": "policy",
+    "input": {
+      "event_id": "rev1",
+      "op": "revoke",
+      "policy": "p1"
+    }
+  }
+]

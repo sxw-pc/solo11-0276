@@ -1,0 +1,7 @@
+[
+  {
+    "event_id": "rev1",
+    "op": "revoke",
+    "policy": "p1"
+  }
+]

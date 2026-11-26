@@ -1,0 +1,19 @@
+[
+  {
+    "event_id": "n2-new",
+    "op": "node",
+    "id": "n2",
+    "uid": "u3",
+    "domain": "A",
+    "required": true,
+    "status": "offline"
+  },
+  {
+    "event_id": "d3",
+    "op": "deliver",
+    "id": "d3",
+    "policy": "p1",
+    "node": "n2",
+    "generation": 1
+  }
+]
