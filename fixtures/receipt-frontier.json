@@ -1,0 +1,10 @@
+{
+  "journal": {
+    "at":30,
+    "nodes":[{"uid":"gate","weight":4},{"uid":"bridge","weight":2},{"uid":"a","weight":6},{"uid":"b","weight":2},{"uid":"c","weight":2},{"uid":"d","weight":2}],
+    "bundles":[{"uids":["a","b"],"installed":1},{"uids":["a","c"],"installed":1},{"uids":["a","d"],"installed":1}],
+    "receipts":[{"uid":"gate","installed":true},{"uid":"bridge","installed":true},{"uid":"a","installed":true}, {"uid":"b","installed":false},{"uid":"c","installed":false},{"uid":"d","installed":false}]
+  },
+  "production":{"required":["gate"],"lease":false,"limit":2},
+  "duty":{"required":["gate","a","b"],"lease":true,"limit":2}
+}
