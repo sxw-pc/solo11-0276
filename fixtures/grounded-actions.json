@@ -1,0 +1,18 @@
+{
+  "root_receipt":"receipt-installed",
+  "rules":[
+    {"action":"water","needs":["installed"],"blocks":["park"]},
+    {"action":"park","needs":["installed"],"blocks":["water"]},
+    {"action":"check","needs":["water"],"blocks":[]},
+    {"action":"seal","needs":["park"],"blocks":[]},
+    {"action":"rotate","needs":["check"],"blocks":["seal"]},
+    {"action":"balance","needs":["seal"],"blocks":["rotate"]},
+    {"action":"link","needs":["relay"],"blocks":[]},
+    {"action":"relay","needs":["link"],"blocks":[]},
+    {"action":"link","needs":["balance"],"blocks":[]}
+  ],
+  "authorizations":{
+    "production":{"must":["rotate"],"keep_off":["park"]},
+    "reserve":{"must":["balance"],"keep_off":["rotate"]}
+  }
+}
