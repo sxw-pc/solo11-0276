@@ -4,6 +4,9 @@ from itertools import combinations
 
 from .store import one
 
+MAX_ACTIONS = 16
+MAX_RULES = 40
+
 
 def triggered(rules, live):
     return {r["action"] for r in rules if set(r["needs"]) <= live and not set(r["blocks"]) & live}
@@ -51,3 +54,18 @@ def classical(case, contract):
             if triggered(case["rules"],chosen|{"installed"}) == chosen:
                 return candidate
     return ()
+
+
+def issue(db, case, contract, signed_id):
+    """Automatic entry: solve the largest legal interlock group and really submit it.
+
+    The Boolean optimum from `classical` (maximal action count, ties broken by
+    action-id sequence) is only a proposal. `activate` still derives every
+    action wave-by-wave from the real installed root receipt, so a group held
+    up only by a rootless cycle retreats and nothing is written; only a fully
+    grounded group is committed under `signed_id` with its wave credentials.
+    """
+    signals = {row["action"] for row in case["rules"]}
+    if len(signals) > MAX_ACTIONS or len(case["rules"]) > MAX_RULES:
+        return {"decision":"case_too_large", "actions":[]}
+    return activate(db, case, contract, classical(case, contract), signed_id)
