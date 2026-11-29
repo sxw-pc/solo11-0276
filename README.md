@@ -42,6 +42,8 @@
 
 `python -m policyspread replay --db demo.sqlite`
 
+`python -m policyspread ackcode --db state.sqlite --input '{"event_id":"codebook-day","fixture":"fixtures/ack-codes.json","shift":"day"}'`
+
 `python -m unittest discover -s tests -v`
 
 
@@ -49,6 +51,8 @@
 正常与失败 fixture 可按上述顺序在同一数据库中执行。demo 按完整业务依赖顺序加载 `fixtures/path.json`；建议对 demo 使用空数据库路径。
 
 每条命令必须有唯一 `event_id`。同一编号及内容重试返回原结果；同一编号不同内容返回 `event_identity_conflict`。事件输入、结果与业务表在一个 `BEGIN IMMEDIATE` 事务中写入。
+
+`ackcode` 工单为离线读柜自动排标签：工单只携带班次底单（内联 `case` 或 `fixture` 路径加 `shift`）与柜位授权，不附预算好的分配。控制器仅从实入安装账（`p.status='active'` 且 `d.status='acked'` 的 `installed` ACK）解析短标签，按“同站同标、同柜异标、字节须在该站硬件白名单内”求标签种类最少的着色，同数时取按站 ID 排序的字典序最小标签序列，再逐柜真校验读回；任一柜冲突或白名单不支持即整单不启用。同一 `event_id` 冷查回放已签裁定；策略撤销后旧配置不再解码，新排单实退 `receipt_sources_missing`。携带 `assignment` 的工单仍走原 `mount` 手填路径。
 
 replay 从原始事件重建独立内存数据库，比较每条决定和所有业务表；它校验的是本地确定性，不代表已接入真实 Kubernetes、云平台或硬件。
 
